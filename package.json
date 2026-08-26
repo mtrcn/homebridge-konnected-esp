@@ -1,0 +1,51 @@
+{
+  "displayName": "Konnected (ESPHome)",
+  "name": "homebridge-konnected-esp",
+  "version": "0.0.3",
+  "description": "Konnected alarm panels running ESPHome firmware, exposed to HomeKit over the ESPHome native API.",
+  "license": "MIT",
+  "funding": {
+    "type": "buymeacoffee",
+    "url": "https://buymeacoffee.com/mete"
+  },
+  "engines": {
+    "node": "^18.17.0 || ^20.9.0 || ^22.11.0 || >=23.0.0",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "main": "dist/index.js",
+  "scripts": {
+    "lint": "eslint src",
+    "watch": "tsc --watch",
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc",
+    "test": "npm run build && node --test",
+    "prepublishOnly": "npm run lint && npm run build"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "supports-hap",
+    "konnected",
+    "esphome",
+    "alarm",
+    "security"
+  ],
+  "dependencies": {
+    "@2colors/esphome-native-api": "^1.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "eslint": "^9.17.0",
+    "homebridge": "^2.0.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0"
+  },
+  "peerDependencies": {
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "files": [
+    "branding",
+    "dist",
+    "config.schema.json",
+    "LICENSE",
+    "README.md"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "bridge": {
+    "name": "Konnected Dev",
+    "username": "0E:9A:5B:6D:8C:FD",
+    "port": 51826,
+    "pin": "987-65-432"
+  },
+  "description": "Dev-only Homebridge config so the real install is never touched.",
+  "platforms": [
+    {
+      "platform": "KonnectedESP",
+      "name": "Konnected",
+      "host": "192.168.4.88",
+      "port": 6053,
+      "defaultZoneType": "contact",
+      "zoneOverrides": {
+        "zone_1": "motion"
+      }
+    }
+  ]
+}

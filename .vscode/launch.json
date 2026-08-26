@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Homebridge (debug plugin)",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "program": "${workspaceFolder}/node_modules/homebridge/bin/homebridge.js",
+      "args": [
+        "--user-storage-path",
+        "${workspaceFolder}/homebridge-test-config",
+        "--plugin-path",
+        "${workspaceFolder}",
+        "--debug"
+      ],
+      "console": "internalConsole",
+      "outputCapture": "std"
+    }
+  ]
+}

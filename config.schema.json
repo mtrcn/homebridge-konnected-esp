@@ -1,0 +1,54 @@
+{
+  "pluginAlias": "KonnectedESP",
+  "pluginType": "platform",
+  "singular": false,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "Konnected",
+        "description": "Name of the panel in Homebridge logs."
+      },
+      "host": {
+        "title": "Host",
+        "type": "string",
+        "required": true,
+        "description": "Hostname or IP of the Konnected panel running ESPHome (e.g. konnected.local)."
+      },
+      "port": {
+        "title": "Port",
+        "type": "number",
+        "default": 6053,
+        "description": "ESPHome native API port."
+      },
+      "encryptionKey": {
+        "title": "Encryption Key",
+        "type": "string",
+        "description": "Base64 pre-shared key from the ESPHome 'api: encryption:' config, if enabled."
+      },
+      "defaultZoneType": {
+        "title": "Default Zone Type",
+        "type": "string",
+        "default": "contact",
+        "oneOf": [
+          { "title": "Contact Sensor (door/window)", "enum": ["contact"] },
+          { "title": "Motion Sensor", "enum": ["motion"] },
+          { "title": "Leak Sensor", "enum": ["leak"] },
+          { "title": "Smoke Sensor", "enum": ["smoke"] },
+          { "title": "Gas Sensor (exposed as smoke)", "enum": ["gas"] },
+          { "title": "Carbon Monoxide Sensor", "enum": ["co"] }
+        ],
+        "description": "Used for zones without an ESPHome device_class."
+      },
+      "exclude": {
+        "title": "Excluded Entities",
+        "type": "array",
+        "items": { "type": "string" },
+        "uniqueItems": true,
+        "description": "Entity names or object ids to ignore, e.g. 'Device ID', 'IP Address'. Diagnostic entities are always excluded automatically."
+      }
+    }
+  }
+}
